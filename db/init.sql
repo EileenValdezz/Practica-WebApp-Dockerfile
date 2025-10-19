@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS appdb;
+CREATE USER IF NOT EXISTS 'user'@'%' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON appdb.* TO 'user'@'%';
+FLUSH PRIVILEGES;
+
+USE appdb;
+
+CREATE TABLE IF NOT EXISTS greetings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  message VARCHAR(255) NOT NULL
+);
+
+INSERT INTO greetings (message)
+  SELECT 'Hola mundo desde MySQL!' WHERE NOT EXISTS (SELECT 1 FROM greetings);
